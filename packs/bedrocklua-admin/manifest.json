@@ -1,0 +1,22 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "BedrockLua Admin Tools",
+    "description": "Chat-driven utility commands for the BedrockLua runtime.",
+    "uuid": "f08e6df1-4e0b-4f63-9d8b-2b6c3e8a4f11",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "lua",
+      "uuid": "b12c7a39-5f24-4c1d-8a90-6e3f1b2d7c55",
+      "version": [1, 0, 0],
+      "entry": "scripts/main.lua"
+    }
+  ],
+  "dependencies": [
+    { "module_name": "@bedrocklua", "version": "0.1.0" }
+  ]
+}
