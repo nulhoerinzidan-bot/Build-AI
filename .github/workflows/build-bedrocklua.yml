@@ -45,9 +45,8 @@ jobs:
 
       - name: Configure Android build
         working-directory: upstream
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/26.1.10909125
         run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/26.1.10909125"
           chmod +x scripts/fetch_deps.sh packaging/package.sh
           bash scripts/fetch_deps.sh
           cmake -S . -B build \
