@@ -1,0 +1,81 @@
+name: Build BedrockLua for Levi Launchroid
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "BedrockLua source branch, tag, or commit"
+        required: true
+        default: "main"
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-bedrocklua.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bedrocklua-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android-arm64:
+    name: Android ARM64 native mod
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout build orchestrator
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream BedrockLua source
+        uses: actions/checkout@v4
+        with:
+          repository: RealBatu20/BedrockLua_LeviLaunchroidMod
+          ref: ${{ inputs.upstream_ref || 'main' }}
+          path: upstream
+
+      - name: Install Android SDK and NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install NDK r26b
+        run: sdkmanager --install "ndk;26.1.10909125"
+
+      - name: Configure Android build
+        working-directory: upstream
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/26.1.10909125
+        run: |
+          chmod +x scripts/fetch_deps.sh packaging/package.sh
+          bash scripts/fetch_deps.sh
+          cmake -S . -B build \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-24 \
+            -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compile native library
+        working-directory: upstream
+        run: cmake --build build --parallel 2
+
+      - name: Package Levi Launchroid mod
+        working-directory: upstream
+        run: |
+          mkdir -p dist
+          bash packaging/package.sh build/libbedrocklua.so dist
+          sha256sum dist/bedrocklua.levipack > dist/bedrocklua.levipack.sha256
+          sha256sum build/libbedrocklua.so > dist/libbedrocklua.so.sha256
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bedrocklua-android-arm64
+          path: |
+            upstream/dist/bedrocklua.levipack
+            upstream/dist/bedrocklua.levipack.sha256
+            upstream/dist/libbedrocklua.so.sha256
+            upstream/build/libbedrocklua.so
+          if-no-files-found: error
+          retention-days: 30
