@@ -13,6 +13,7 @@ on:
     paths:
       - ".github/workflows/build-bedrocklua.yml"
       - "README.md"
+      - "packs/**"
 
 permissions:
   contents: read
@@ -23,7 +24,7 @@ concurrency:
 
 jobs:
   build-android-arm64:
-    name: Android ARM64 native mod
+    name: Android ARM64 native mod and Lua pack
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -59,13 +60,19 @@ jobs:
         working-directory: upstream
         run: cmake --build build --parallel 2
 
-      - name: Package Levi Launchroid mod
+      - name: Package native Levi Launchroid mod
         working-directory: upstream
         run: |
           mkdir -p dist
           bash packaging/package.sh build/libbedrocklua.so dist
           sha256sum dist/bedrocklua.levipack > dist/bedrocklua.levipack.sha256
           sha256sum build/libbedrocklua.so > dist/libbedrocklua.so.sha256
+
+      - name: Package Lua behavior pack
+        run: |
+          mkdir -p dist
+          cd packs/bedrocklua-admin
+          zip -r -X ../../dist/bedrocklua-admin.mcpack .
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -76,5 +83,6 @@ jobs:
             upstream/dist/bedrocklua.levipack.sha256
             upstream/dist/libbedrocklua.so.sha256
             upstream/build/libbedrocklua.so
+            dist/bedrocklua-admin.mcpack
           if-no-files-found: error
           retention-days: 30
