@@ -34,6 +34,22 @@ Only work with devices and software you own or are explicitly authorized to test
 4. Review [Security policy](docs/SECURITY.md) before contributing.
 5. Read the [architecture](docs/ARCHITECTURE.md), [implementation plan](docs/IMPLEMENTATION_PLAN.md), and [testing guide](docs/TESTING.md).
 
+## Read-only system information component
+
+The first C++ component reports compile-time platform, CPU architecture, and compiler identifiers. It does not communicate with a connected device or read or change device data.
+
+Build and test it with CMake:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+./build/build-ai-info
+./build/build-ai-info --json
+```
+
+The component can identify Android and ARM64 when compiled with a suitable Android NDK toolchain. The included GitHub Actions job validates a native Linux build; it is not an Android APK or Android NDK release build.
+
 ## Repository checks
 
 Run the repository checks locally:
