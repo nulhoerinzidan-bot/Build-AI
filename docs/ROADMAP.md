@@ -11,10 +11,10 @@ This roadmap describes possible project stages. Items are goals, not claims that
 
 ## Stage 2 — Safe development foundation
 
-- [ ] Select the implementation language and minimum supported toolchain.
+- [x] Select C++17 and CMake for the initial portable component.
 - [ ] Define module boundaries and stable interfaces.
-- [ ] Add harmless unit-test examples.
-- [ ] Add static checks for source formatting and documentation.
+- [x] Add a read-only system-information component and a deterministic unit test.
+- [x] Add a GitHub Actions build-and-test workflow for the safe core.
 
 ## Stage 3 — Reproducible releases
 
