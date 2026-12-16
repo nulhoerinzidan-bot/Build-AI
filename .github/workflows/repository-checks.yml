@@ -19,3 +19,6 @@ jobs:
 
       - name: Run structure checks
         run: bash scripts/check_repo.sh
+
+      - name: Check local Markdown links
+        run: python3 scripts/check_markdown_links.py
