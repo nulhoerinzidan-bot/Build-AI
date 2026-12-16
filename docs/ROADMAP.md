@@ -18,8 +18,8 @@ This roadmap describes possible project stages. Items are goals, not claims that
 
 ## Stage 3 — Reproducible releases
 
-- [ ] Document supported build environments.
-- [ ] Record dependency versions and provenance.
+- [x] Document supported build environments for native Termux and Android NDK cross-builds.
+- [x] Pin the Android NDK version used by the CI cross-build.
 - [ ] Define release notes and artifact verification practices.
 - [ ] Publish only components that remain within the documented security scope.
 
