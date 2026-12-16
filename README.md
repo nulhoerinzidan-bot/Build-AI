@@ -47,10 +47,13 @@ GitHub Actions runs both checks on pushes to `main` and pull requests. These che
 
 ## Project policies
 
+- [Security policy](SECURITY.md)
 - [Contributing guide](CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Versioning policy](docs/VERSIONING.md)
 - [Release process](docs/RELEASE_PROCESS.md)
+- [Changelog](CHANGELOG.md)
 
 There is currently no release binary or supported device-specific flashing workflow published in this repository.
 
