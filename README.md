@@ -1,1 +1,42 @@
 # Build-AI
+
+Build-AI is a repository for organizing Android/ARM64 development experiments, source code, documentation, and reproducible, non-invasive build checks.
+
+## Project goals
+
+- Keep source code, documentation, and tests organized.
+- Record dependencies and supported build environments.
+- Make ordinary compilation and static checks reproducible.
+- Document safe handling of device information and build artifacts.
+
+## Scope and safety
+
+This repository is **not** intended to bypass device security controls. It does not provide BootROM exploits, signature-verification bypasses, bootloader-unlock exploits, security-disable procedures, or instructions for unauthorized partition access or modification.
+
+Only work with devices and software you own or are explicitly authorized to test. Prefer official manufacturer procedures for device maintenance.
+
+## Repository layout
+
+```text
+.
+├── docs/       Project, dependency, and security documentation
+├── src/        Source code for permitted, non-invasive components
+└── tests/      Test plans and automated checks
+```
+
+## Getting started
+
+1. Read [Project overview](docs/PROJECT_OVERVIEW.md).
+2. Check [Dependencies](docs/DEPENDENCIES.md) before setting up a build environment.
+3. Follow the repository's documented build and test instructions for the component you are working on.
+4. Review [Security policy](docs/SECURITY.md) before contributing.
+
+There is currently no release binary or supported device-specific flashing workflow published in this repository.
+
+## Contributing
+
+Keep changes focused, document new dependencies, and include tests or reproducible validation steps where practical. Do not commit credentials, private keys, device identifiers, proprietary firmware, or generated binaries unless their inclusion is explicitly permitted and documented.
+
+## License
+
+No license has been selected yet. Until a license is added, do not assume that this repository's contents may be reused, redistributed, or modified outside the permissions granted by applicable law.
