@@ -3,6 +3,8 @@ set -euo pipefail
 
 required_files=(
   "README.md"
+  "SECURITY.md"
+  "CHANGELOG.md"
   "CONTRIBUTING.md"
   "CODE_OF_CONDUCT.md"
   "docs/PROJECT_OVERVIEW.md"
