@@ -48,7 +48,7 @@ ctest --test-dir build --output-on-failure
 ./build/build-ai-info --json
 ```
 
-See [Termux build instructions](docs/TERMUX_BUILD.md) to build the utility locally. The component can identify Android and ARM64 when compiled with a suitable Android NDK toolchain. The included GitHub Actions job validates a native Linux build; it is not an Android APK or Android NDK release build.
+See [Termux build instructions](docs/TERMUX_BUILD.md) to build the utility locally. The component can identify Android and ARM64 when compiled with a suitable Android NDK toolchain. The `Android ARM64 cross-build` workflow builds a native ARM64 command-line executable and uploads it as a short-lived workflow artifact; it is not an APK and does not interact with connected devices.
 
 ## Repository checks
 
