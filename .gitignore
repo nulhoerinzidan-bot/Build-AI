@@ -1,0 +1,28 @@
+# Build outputs
+build/
+out/
+dist/
+*.o
+*.a
+*.so
+*.bin
+*.elf
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS files
+.DS_Store
+Thumbs.db
