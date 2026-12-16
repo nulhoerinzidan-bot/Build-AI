@@ -19,7 +19,9 @@ Only work with devices and software you own or are explicitly authorized to test
 
 ```text
 .
-├── docs/       Project, dependency, and security documentation
+├── .github/    Issue templates and repository checks
+├── docs/       Project, architecture, dependency, and security documentation
+├── scripts/    Safe repository-maintenance scripts
 ├── src/        Source code for permitted, non-invasive components
 └── tests/      Test plans and automated checks
 ```
@@ -30,6 +32,24 @@ Only work with devices and software you own or are explicitly authorized to test
 2. Check [Dependencies](docs/DEPENDENCIES.md) before setting up a build environment.
 3. Follow the repository's documented build and test instructions for the component you are working on.
 4. Review [Security policy](docs/SECURITY.md) before contributing.
+5. Read the [architecture](docs/ARCHITECTURE.md), [implementation plan](docs/IMPLEMENTATION_PLAN.md), and [testing guide](docs/TESTING.md).
+
+## Repository checks
+
+Run the structure check locally:
+
+```bash
+bash scripts/check_repo.sh
+```
+
+GitHub Actions runs the same check on pushes to `main` and pull requests. This validates repository structure only; it does not compile or test an application.
+
+## Project policies
+
+- [Contributing guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Release process](docs/RELEASE_PROCESS.md)
 
 There is currently no release binary or supported device-specific flashing workflow published in this repository.
 
