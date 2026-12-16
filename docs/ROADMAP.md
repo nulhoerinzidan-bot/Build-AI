@@ -6,7 +6,7 @@ This roadmap describes possible project stages. Items are goals, not claims that
 
 - [x] Document project scope and safety boundaries.
 - [x] Establish source and test directory guidance.
-- [ ] Add contribution and issue-reporting guidance.
+- [x] Add contribution and issue-reporting guidance.
 - [ ] Add a documented versioning approach.
 
 ## Stage 2 — Safe development foundation
