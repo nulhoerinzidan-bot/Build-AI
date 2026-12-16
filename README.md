@@ -36,13 +36,14 @@ Only work with devices and software you own or are explicitly authorized to test
 
 ## Repository checks
 
-Run the structure check locally:
+Run the repository checks locally:
 
 ```bash
 bash scripts/check_repo.sh
+python3 scripts/check_markdown_links.py
 ```
 
-GitHub Actions runs the same check on pushes to `main` and pull requests. This validates repository structure only; it does not compile or test an application.
+GitHub Actions runs both checks on pushes to `main` and pull requests. These checks validate repository structure and local Markdown links; they do not compile or test an application.
 
 ## Project policies
 
